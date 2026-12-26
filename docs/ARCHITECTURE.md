@@ -76,7 +76,7 @@ pageRoutes.js 掛載於 /，九個 GET 均可取得 HTML。會員與管理頁由
 
 |GET 頁面|views/pages/ 內容模板|public/js/pages/ 腳本|傳遞資料及行為|
 |---|---|---|---|
-|/|index.ejs|index.js|精選及當頁商品共用清單，分頁與加購|
+|/|index.ejs|index.js|主打花禮及當頁商品共用清單，分頁與加購|
 |/products/:id|product-detail.ejs|product-detail.js|productId → data-product-id → 讀單品與選量|
 |/cart|cart.ejs|cart.js|即時小計、數量、移除確認、結帳導向|
 |/checkout|checkout.ejs|checkout.js|會員檢查、購物車摘要、送單後由 public/js/api.js 的 startPayment 動態建立表單並 POST 至綠界|

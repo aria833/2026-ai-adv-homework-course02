@@ -1,4 +1,4 @@
-const { createApp, ref, onMounted } = Vue;
+const { createApp, ref, computed, onMounted } = Vue;
 
 createApp({
   setup() {
@@ -6,16 +6,13 @@ createApp({
     const pagination = ref({ total: 0, page: 1, limit: 9, totalPages: 0 });
     const loading = ref(true);
 
-    const featuredImages = [
-      'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=400',
-      'https://images.unsplash.com/photo-1487530811176-3780de880c2d?w=400',
-      'https://images.unsplash.com/photo-1508610048659-a06b669e3321?w=400',
-      'https://images.unsplash.com/photo-1455659817273-f96807779a8a?w=400',
-    ];
+    const failed = ref(false);
+    const rose = computed(() => products.value.find(p => p.name === '粉色玫瑰花束'));
 
     async function loadProducts(page) {
       page = page || 1;
       loading.value = true;
+      failed.value = false;
       try {
         const res = await apiFetch('/api/products?page=' + page + '&limit=9');
         products.value = res.data.products.map(function (p) {
@@ -24,14 +21,11 @@ createApp({
         });
         pagination.value = res.data.pagination;
       } catch (e) {
+        failed.value = true;
         products.value = [];
       } finally {
         loading.value = false;
       }
-    }
-
-    function goToProduct(id) {
-      window.location.href = '/products/' + id;
     }
 
     async function addToCart(product) {
@@ -62,8 +56,8 @@ createApp({
     });
 
     return {
-      products, pagination, loading, featuredImages,
-      loadProducts, goToProduct, addToCart
+      products, pagination, loading, rose, failed,
+      loadProducts, addToCart
     };
   }
 }).mount('#app');

@@ -1,4 +1,4 @@
-<div id="app" data-product-id="<%= productId %>">
+<div id="app" v-cloak data-product-id="<%= productId %>">
   <div v-if="loading" class="flex justify-center py-12">
     <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
   </div>
@@ -9,10 +9,10 @@
     <a href="/" class="text-rose-primary hover:text-rose-dark text-sm">回到首頁</a>
   </div>
 
-  <div v-else-if="product" class="flex flex-col md:flex-row gap-8 md:gap-12">
+  <div v-else-if="product" class="spread">
     <!-- Left: Image -->
-    <div class="md:w-1/2">
-      <div class="rounded-2xl overflow-hidden shadow-sm">
+    <div class="min-w-0">
+      <div class="arch overflow-hidden">
         <img
           :src="product.image_url || 'https://images.unsplash.com/photo-1490750967868-88aa4f44baee?w=600'"
           :alt="product.name"
@@ -22,11 +22,11 @@
     </div>
 
     <!-- Right: Info -->
-    <div class="md:w-1/2">
-      <h1 class="text-2xl md:text-3xl font-bold text-text-primary mb-2" style="font-family: 'Noto Serif TC', serif;">
+    <div class="min-w-0">
+      <h1 class="text-2xl md:text-3xl font-bold text-text-primary mb-2">
         {{ product.name }}
       </h1>
-      <p class="text-3xl text-rose-primary font-bold mb-4">NT$ {{ product.price.toLocaleString() }}</p>
+      <p class="text-2xl text-sage font-bold mb-4">NT$ {{ product.price.toLocaleString() }}</p>
 
       <div class="mb-6">
         <span class="text-sage text-sm">&#10003; 尚有 {{ product.stock }} 件</span>
@@ -70,7 +70,7 @@
         <ul class="text-text-muted text-xs space-y-1.5">
           <li>- 花材依據季節供應，實際花束可能略有差異</li>
           <li>- 台北市區可享當日配送服務</li>
-          <li>- 消費滿 NT$ 500 享免運優惠</li>
+          <li>- 滿 NT$ 500 免運，未滿收取 NT$ 150</li>
         </ul>
       </div>
     </div>

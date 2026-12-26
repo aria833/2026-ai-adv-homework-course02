@@ -1,77 +1,83 @@
-<div id="app" data-order-id="<%= orderId %>">
-  <h1 class="text-2xl font-bold text-text-primary mb-6" style="font-family: 'Noto Serif TC', serif;">訂單詳情</h1>
+<div id="app" v-cloak data-order-id="<%= orderId %>">
+  <h1 class="text-2xl font-bold text-text-primary mb-6">訂單詳情</h1>
 
   <div v-if="loading" class="flex justify-center py-12">
     <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
   </div>
 
   <template v-else-if="order">
-    <div class="rounded-xl p-4 mb-6 text-sm bg-white" role="status">
-      <span v-if="order.status === 'paid'" class="text-sage">付款成功 · {{ order.paid_at ? new Date(order.paid_at).toLocaleString('zh-TW') : '已付款' }}</span>
-      <span v-else-if="order.status === 'failed'">交易未完成 · <a href="/">返回商品列表</a></span>
-      <span v-else>{{ notice || (order.payment_started ? '付款確認中' : '訂單已建立，等待付款') }}</span>
-      <a href="/orders" class="ml-4 text-rose-primary">我的訂單</a>
-    </div>
-
-    <!-- Order Info -->
-    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
-      <div class="flex items-start justify-between">
-        <div>
-          <p class="text-sm text-text-secondary">訂單編號：{{ order.order_no }}</p>
-          <p class="text-xs text-text-muted mt-1">建立日期：{{ new Date(order.created_at).toLocaleDateString('zh-TW') }}</p>
+    <div class="spread bill">
+      <section>
+        <!-- Order Info -->
+        <div class="mb-8">
+          <div class="flex flex-wrap gap-3 items-start justify-between">
+            <div>
+              <p class="text-sm text-text-secondary">訂單編號：{{ order.order_no }}</p>
+              <p class="text-xs text-text-muted mt-1">建立日期：{{ new Date(order.created_at).toLocaleDateString('zh-TW') }}</p>
+            </div>
+            <span
+              class="text-xs px-3 py-1 rounded-full font-medium"
+              :class="statusMap[order.status]?.cls || 'bg-gray-100 text-gray-600'"
+            >
+              {{ statusMap[order.status]?.label || order.status }}
+            </span>
+          </div>
         </div>
-        <span
-          class="text-xs px-3 py-1 rounded-full font-medium"
-          :class="statusMap[order.status]?.cls || 'bg-gray-100 text-gray-600'"
-        >
-          {{ statusMap[order.status]?.label || order.status }}
-        </span>
-      </div>
-    </div>
 
-    <!-- Recipient Info -->
-    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
-      <h2 class="font-medium text-text-primary mb-3">收件資訊</h2>
-      <div class="text-sm space-y-2 text-text-secondary">
-        <p>收件人：{{ order.recipient_name }}</p>
-        <p>Email：{{ order.recipient_email }}</p>
-        <p>地址：{{ order.recipient_address }}</p>
-      </div>
-    </div>
+        <!-- Recipient Info -->
+        <div class="mb-8">
+          <h2 class="font-medium text-text-primary mb-3">收件資訊</h2>
+          <div class="text-sm space-y-2 text-text-secondary">
+            <p>收件人：{{ order.recipient_name }}</p>
+            <p>Email：{{ order.recipient_email }}</p>
+            <p>地址：{{ order.recipient_address }}</p>
+          </div>
+        </div>
 
-    <!-- Order Items -->
-    <div class="bg-white rounded-2xl shadow-sm p-6 mb-6">
-      <h2 class="font-medium text-text-primary mb-3">商品明細</h2>
-      <table class="w-full text-sm">
-        <thead>
-          <tr class="border-b border-gray-100 text-text-muted">
-            <th class="text-left py-2 font-normal">商品名稱</th>
-            <th class="text-right py-2 font-normal">單價</th>
-            <th class="text-right py-2 font-normal">數量</th>
-            <th class="text-right py-2 font-normal">小計</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="item in order.items" :key="item.id" class="border-b border-gray-50">
-            <td class="py-3 text-text-primary">{{ item.product_name }}</td>
-            <td class="py-3 text-right text-text-secondary">NT$ {{ item.product_price.toLocaleString() }}</td>
-            <td class="py-3 text-right text-text-secondary">{{ item.quantity }}</td>
-            <td class="py-3 text-right text-text-primary font-medium">NT$ {{ (item.product_price * item.quantity).toLocaleString() }}</td>
-          </tr>
-        </tbody>
-        <tfoot>
-          <tr><td colspan="4">商品小計 NT$ {{ order.total_amount - order.shipping_fee }} · 運費 NT$ {{ order.shipping_fee }}</td></tr>
-          <tr>
-            <td colspan="3" class="pt-3 text-right font-bold text-text-primary">總計</td>
-            <td class="pt-3 text-right font-bold text-rose-primary text-lg">NT$ {{ order.total_amount.toLocaleString() }}</td>
-          </tr>
-        </tfoot>
-      </table>
-    </div>
+      </section>
+      <section class="summary">
+        <!-- Order Items -->
+        <div class="mb-6">
+          <h2 class="font-medium text-text-primary mb-3">商品明細</h2>
+          <table class="w-full text-sm">
+            <thead>
+              <tr class="border-b border-gray-100 text-text-muted">
+                <th class="text-left py-2 font-normal">商品名稱</th>
+                <th class="text-right py-2 font-normal">單價</th>
+                <th class="text-right py-2 font-normal">數量</th>
+                <th class="text-right py-2 font-normal">小計</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr v-for="item in order.items" :key="item.id" class="border-b border-gray-50">
+                <td class="py-3 text-text-primary">{{ item.product_name }}</td>
+                <td class="py-3 text-right text-text-secondary">NT$ {{ item.product_price.toLocaleString() }}</td>
+                <td class="py-3 text-right text-text-secondary">{{ item.quantity }}</td>
+                <td class="py-3 text-right text-text-primary font-medium">NT$ {{ (item.product_price * item.quantity).toLocaleString() }}</td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr><td colspan="4">商品小計 NT$ {{ order.total_amount - order.shipping_fee }} · 運費 NT$ {{ order.shipping_fee }}</td></tr>
+              <tr>
+                <td colspan="3" class="pt-3 text-right font-bold text-text-primary">總計</td>
+                <td class="pt-3 text-right font-bold text-rose-primary text-base">NT$ {{ order.total_amount.toLocaleString() }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
 
-    <button v-if="order.status === 'pending'" @click="pay" :disabled="paying"
-      class="bg-rose-primary text-white px-8 py-3 rounded-full disabled:opacity-50">
-      {{ paying ? '處理中…' : order.payment_started ? '查詢付款狀態' : '前往綠界付款' }}
-    </button>
+        <div class="mb-4 text-sm" role="status">
+          <span v-if="order.status === 'paid'" class="text-sage">付款成功 · {{ order.paid_at ? new Date(order.paid_at).toLocaleString('zh-TW') : '已付款' }}</span>
+          <span v-else-if="order.status === 'failed'">交易未完成 · <a href="/">返回商品列表</a></span>
+          <span v-else>{{ notice || (order.payment_started ? '付款確認中' : '訂單已建立，等待付款') }}</span>
+          <a href="/orders" class="ml-4 text-rose-primary">我的訂單</a>
+        </div>
+
+        <button v-if="order.status === 'pending'" @click="pay" :disabled="paying"
+          class="w-full bg-rose-primary text-white px-8 py-3 rounded-full disabled:opacity-50">
+          {{ paying ? '處理中…' : order.payment_started ? '查詢付款狀態' : '前往綠界付款' }}
+        </button>
+      </section>
+    </div>
   </template>
 </div>

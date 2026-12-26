@@ -1,19 +1,19 @@
-<div id="app">
-  <h1 class="text-2xl font-bold text-text-primary mb-6" style="font-family: 'Noto Serif TC', serif;">結帳</h1>
+<div id="app" v-cloak>
+  <h1 class="text-2xl font-bold text-text-primary mb-6">結帳</h1>
 
   <div v-if="loading" class="flex justify-center py-12">
     <div class="w-8 h-8 border-4 border-rose-primary border-t-transparent rounded-full animate-spin"></div>
   </div>
 
-  <div v-else class="flex flex-col lg:flex-row gap-8">
+  <div v-else class="spread bill">
     <!-- Left: Form -->
-    <div class="lg:w-3/5">
-      <div class="bg-white rounded-2xl shadow-sm p-6">
+    <div class="min-w-0">
+      <div class="min-w-0">
         <h2 class="font-medium text-text-primary mb-4">收件資訊</h2>
         <div class="space-y-4">
           <div>
-            <label class="block text-sm text-text-secondary mb-1">收件人姓名</label>
-            <input
+            <label for="form-recipientName" class="block text-sm text-text-secondary mb-1">收件人姓名</label>
+            <input id="form-recipientName"
               v-model="form.recipientName"
               type="text"
               placeholder="請輸入收件人姓名"
@@ -23,8 +23,8 @@
             <p v-if="errors.recipientName" class="text-red-500 text-xs mt-1">{{ errors.recipientName }}</p>
           </div>
           <div>
-            <label class="block text-sm text-text-secondary mb-1">Email</label>
-            <input
+            <label for="form-recipientEmail" class="block text-sm text-text-secondary mb-1">Email</label>
+            <input id="form-recipientEmail"
               v-model="form.recipientEmail"
               type="email"
               placeholder="請輸入 Email"
@@ -34,8 +34,8 @@
             <p v-if="errors.recipientEmail" class="text-red-500 text-xs mt-1">{{ errors.recipientEmail }}</p>
           </div>
           <div>
-            <label class="block text-sm text-text-secondary mb-1">收件地址</label>
-            <input
+            <label for="form-recipientAddress" class="block text-sm text-text-secondary mb-1">收件地址</label>
+            <input id="form-recipientAddress"
               v-model="form.recipientAddress"
               type="text"
               placeholder="請輸入收件地址"
@@ -49,8 +49,8 @@
     </div>
 
     <!-- Right: Summary -->
-    <div class="lg:w-2/5">
-      <div class="bg-white rounded-2xl shadow-sm p-6 sticky top-24">
+    <div class="min-w-0">
+      <div class="summary sticky top-24">
         <h2 class="font-medium text-text-primary mb-4">訂單摘要</h2>
         <div class="space-y-3 mb-4">
           <div v-for="item in cartItems" :key="item.id" class="flex justify-between text-sm">
